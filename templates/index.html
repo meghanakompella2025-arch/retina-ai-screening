@@ -2,373 +2,804 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RETINA AI | DR Screening</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RETINA AI | Intelligent Retinal Screening</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-        body {
-            background: #f4f8fb;
-            color: #172b4d;
-        }
+:root {
+    --navy: #10243b;
+    --navy2: #183650;
+    --teal: #13a99a;
+    --teal-dark: #07877e;
+    --mint: #dff7f2;
+    --bg: #f4f8fb;
+    --white: #ffffff;
+    --text: #20354a;
+    --muted: #728397;
+    --border: #e3ebf1;
+    --shadow: 0 18px 55px rgba(25, 54, 78, .07);
+}
 
-        header {
-            background: #102b46;
-            color: white;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+html { scroll-behavior: smooth; }
 
-        .logo span {
-            color: #42d6c2;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
 
-        .status {
-            font-size: 13px;
-            color: #42d6c2;
-        }
+button, input { font: inherit; }
 
-        .hero {
-            padding: 65px 7% 35px;
-        }
+a { text-decoration: none; color: inherit; }
 
-        .tag {
-            color: #078c83;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+/* NAVIGATION */
 
-        h1 {
-            font-size: 38px;
-            margin: 15px 0;
-            color: #102b46;
-        }
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(15px);
+}
 
-        .description {
-            color: #66788a;
-            line-height: 1.7;
-            max-width: 650px;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-        .main-container {
-            padding: 15px 7% 60px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0d938d, #42cbb6);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 23px;
+    box-shadow: 0 7px 18px rgba(19,169,154,.2);
+}
 
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(20, 50, 80, 0.06);
-        }
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -.7px;
+}
 
-        .card h2 {
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
+.brand-name span { color: var(--teal); }
 
-        .card p {
-            color: #718096;
-            font-size: 14px;
-            line-height: 1.6;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #627487;
+}
 
-        .upload-area {
-            border: 2px dashed #a9c9d1;
-            border-radius: 12px;
-            padding: 45px 15px;
-            text-align: center;
-            margin-top: 25px;
-            background: #f8fcfd;
-        }
+.nav-links a:hover { color: var(--teal-dark); }
 
-        .upload-icon {
-            font-size: 40px;
-            margin-bottom: 12px;
-        }
+.nav-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eaf8f4;
+    color: #087d71;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
 
-        input[type="file"] {
-            margin-top: 20px;
-            max-width: 100%;
-        }
+.status-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #16b99f;
+}
 
-        button {
-            background: #078c83;
-            color: white;
-            border: none;
-            padding: 14px 25px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 22px;
-            width: 100%;
-        }
+/* HERO */
 
-        button:hover {
-            background: #066f69;
-        }
+.hero {
+    background:
+        radial-gradient(circle at 83% 35%, rgba(24,180,165,.22), transparent 27%),
+        radial-gradient(circle at 72% 85%, rgba(62,131,166,.16), transparent 30%),
+        linear-gradient(115deg, #10243b, #173c52 65%, #125b60);
+    color: white;
+    padding: 83px 7% 88px;
+    position: relative;
+    overflow: hidden;
+}
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    right: -100px;
+    top: -180px;
+    box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+                0 0 0 95px rgba(255,255,255,.02);
+}
 
-        .preview {
-            width: 100%;
-            max-height: 250px;
-            object-fit: contain;
-            margin-top: 20px;
-            display: none;
-            border-radius: 10px;
-        }
+.hero-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+}
 
-        .result-placeholder {
-            background: #f4f8fb;
-            border-radius: 12px;
-            padding: 35px 20px;
-            text-align: center;
-            margin-top: 25px;
-        }
+.eyebrow {
+    color: #66e2d1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 21px;
+}
 
-        .result-placeholder div {
-            font-size: 38px;
-            margin-bottom: 12px;
-        }
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.16;
+    letter-spacing: -2px;
+    max-width: 750px;
+    margin-bottom: 22px;
+}
 
-        .result-placeholder h2 {
-            color: #078c83;
-            margin: 15px 0;
-        }
+.hero h1 span { color: #61dfcf; }
 
-        .result-placeholder p {
-            margin: 8px 0;
-        }
+.hero-description {
+    color: #c4d6e1;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 620px;
+}
 
-        .probabilities {
-            margin-top: 25px;
-        }
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
 
-        .probability-row {
-            margin: 14px 0;
-            text-align: left;
-        }
+.hero-tag {
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.07);
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    color: #e0f1f4;
+}
 
-        .probability-bar {
-            width: 100%;
-            height: 9px;
-            background: #e5edf2;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 6px;
-        }
+/* MAIN CONTENT */
 
-        .probability-fill {
-            height: 100%;
-            background: #078c83;
-            border-radius: 10px;
-        }
+main {
+    max-width: 1350px;
+    margin: auto;
+    padding: 55px 7% 75px;
+}
 
-        /* PDF DOWNLOAD BUTTON */
+.section-heading {
+    margin-bottom: 25px;
+}
 
-        .download-button {
-            display: none;
-            background: #102b46;
-            color: white;
-            text-decoration: none;
-            text-align: center;
-            padding: 14px 25px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            margin-top: 16px;
-            width: 100%;
-        }
+.section-kicker {
+    color: var(--teal-dark);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
 
-        .download-button:hover {
-            background: #1b456b;
-        }
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    color: var(--navy);
+    letter-spacing: -.8px;
+}
 
-        /* GRAD-CAM SECTION */
+.section-heading p {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
 
-        .explanation-section {
-            display: none;
-            padding: 0 7% 60px;
-        }
+/* WORKSPACE */
 
-        .explanation-card {
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(20, 50, 80, 0.06);
-        }
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
 
-        .explanation-card h2 {
-            margin-bottom: 12px;
-            color: #102b46;
-        }
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 29px;
+    box-shadow: var(--shadow);
+}
 
-        .explanation-description {
-            color: #718096;
-            font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
 
-        .gradcam-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
+.panel-icon {
+    height: 40px;
+    width: 40px;
+    background: var(--mint);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
 
-        .gradcam-item {
-            background: #f4f8fb;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-        }
+.panel-heading h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    color: var(--navy);
+}
 
-        .gradcam-item h3 {
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
+.panel-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 12px 0 22px;
+}
 
-        .gradcam-item img {
-            width: 100%;
-            height: 230px;
-            object-fit: contain;
-            background: #eaf0f4;
-            border-radius: 8px;
-        }
+/* UPLOAD */
 
-        .gradcam-item p {
-            color: #718096;
-            font-size: 12px;
-            margin-top: 12px;
-            line-height: 1.5;
-        }
+.upload-area {
+    border: 1.5px dashed #a9cfc9;
+    background: #f7fcfb;
+    border-radius: 15px;
+    padding: 28px 18px;
+    text-align: center;
+    transition: .2s;
+    cursor: pointer;
+}
 
-        .explanation-note {
-            margin-top: 22px;
-            padding: 15px;
-            background: #f0f8f7;
-            border-left: 4px solid #078c83;
-            border-radius: 6px;
-            color: #526879;
-            font-size: 13px;
-            line-height: 1.6;
-        }
+.upload-area.dragover {
+    border-color: var(--teal);
+    background: #e8f9f5;
+}
 
-        footer {
-            background: #102b46;
-            color: #bdcbd8;
-            text-align: center;
-            padding: 22px;
-            font-size: 12px;
-            line-height: 1.6;
-        }
+.upload-symbol {
+    height: 58px;
+    width: 58px;
+    margin: 0 auto 14px;
+    border-radius: 17px;
+    background: #e1f5f1;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
 
-        @media (max-width: 900px) {
-            .gradcam-grid {
-                grid-template-columns: 1fr;
-            }
+.upload-area h4 {
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
 
-            .gradcam-item img {
-                height: 260px;
-            }
-        }
+.upload-area p {
+    color: var(--muted);
+    font-size: 11px;
+}
 
-        @media (max-width: 750px) {
-            .main-container {
-                grid-template-columns: 1fr;
-            }
+.choose-button {
+    display: inline-block;
+    background: var(--white);
+    border: 1px solid #b8dcd5;
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 19px;
+    border-radius: 8px;
+    margin-top: 17px;
+    cursor: pointer;
+}
 
-            h1 {
-                font-size: 29px;
-            }
+#imageInput { display: none; }
 
-            header {
-                padding: 18px 5%;
-            }
+.file-hint {
+    color: #91a0ae;
+    font-size: 10px;
+    margin-top: 13px;
+}
 
-            .hero {
-                padding: 40px 5% 25px;
-            }
+.preview {
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 20px;
+    display: none;
+    background: #edf2f5;
+}
 
-            .main-container,
-            .explanation-section {
-                padding-left: 5%;
-                padding-right: 5%;
-            }
-        }
-    </style>
+.file-name {
+    color: var(--teal-dark);
+    font-size: 11px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.primary-button {
+    width: 100%;
+    background: linear-gradient(100deg, #078d83, #19b5a2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 20px;
+    font-weight: 800;
+    font-size: 13px;
+    margin-top: 21px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(19,169,154,.18);
+    transition: .2s;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 25px rgba(19,169,154,.26);
+}
+
+.primary-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.upload-note {
+    margin-top: 16px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    color: #7b8c9c;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* RESULTS */
+
+.result-placeholder {
+    min-height: 330px;
+    background: linear-gradient(145deg, #f7fafc, #eff7f7);
+    border: 1px solid #e8f0f2;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.placeholder-icon {
+    height: 65px;
+    width: 65px;
+    background: #e0f3ef;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+.result-placeholder h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.result-placeholder p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 260px;
+}
+
+.result-placeholder .result-content {
+    width: 100%;
+    text-align: left;
+}
+
+.result-label {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.grade-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    color: var(--teal-dark);
+    margin: 8px 0 17px;
+}
+
+.result-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.metric {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.metric strong {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    color: var(--navy);
+}
+
+.metric span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.classification {
+    padding: 13px;
+    background: #e9f7f3;
+    border-radius: 10px;
+    color: #08796f;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 15px 0;
+    font-weight: 700;
+}
+
+.probabilities {
+    margin-top: 22px;
+}
+
+.probabilities h4 {
+    font-size: 12px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.probability-row { margin: 12px 0; }
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #64778a;
+    margin-bottom: 6px;
+}
+
+.probability-bar {
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e7edf1;
+}
+
+.probability-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #078d83, #4acdb8);
+    border-radius: 10px;
+}
+
+.download-button {
+    display: none;
+    text-align: center;
+    margin-top: 17px;
+    background: var(--navy);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.download-button:hover { background: #244d69; }
+
+/* EXPLAINABILITY */
+
+.explanation-section {
+    display: none;
+    margin-top: 65px;
+    scroll-margin-top: 100px;
+}
+
+.explanation-header {
+    margin-bottom: 24px;
+}
+
+.explanation-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    color: var(--navy);
+}
+
+.explanation-header p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 9px;
+    max-width: 750px;
+}
+
+.gradcam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gradcam-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 17px;
+    box-shadow: var(--shadow);
+}
+
+.gradcam-item h3 {
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 14px;
+}
+
+.gradcam-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #edf2f5;
+    border-radius: 10px;
+}
+
+.gradcam-item p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.explanation-note {
+    margin-top: 20px;
+    background: #eaf7f4;
+    border-left: 4px solid var(--teal);
+    padding: 17px 20px;
+    border-radius: 9px;
+    font-size: 11px;
+    color: #526d78;
+    line-height: 1.8;
+}
+
+/* HOW IT WORKS */
+
+.info-section {
+    margin-top: 70px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 24px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+}
+
+.info-number {
+    color: var(--teal-dark);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.info-card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10243b;
+    color: #c2d2df;
+    padding: 35px 7%;
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: 'Manrope', sans-serif;
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.footer-brand span { color: #54d9c5; }
+
+footer p {
+    font-size: 10px;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 8px auto;
+    color: #a9bdcc;
+}
+
+.footer-line {
+    height: 1px;
+    background: rgba(255,255,255,.12);
+    margin: 22px auto;
+    max-width: 900px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .navbar { padding: 0 5%; }
+    .nav-links { gap: 16px; }
+    main { padding-left: 5%; padding-right: 5%; }
+    .hero { padding-left: 5%; padding-right: 5%; }
+    .gradcam-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 680px) {
+    .navbar { height: 66px; }
+    .nav-links { display: none; }
+    .hero { padding-top: 60px; padding-bottom: 65px; }
+    .hero h1 { letter-spacing: -1px; }
+    main { padding-top: 38px; }
+    .workspace { grid-template-columns: 1fr; }
+    .panel { padding: 21px; }
+    .gradcam-grid, .info-grid { grid-template-columns: 1fr; }
+    .result-placeholder { min-height: 270px; }
+    .section-heading h2 { font-size: 23px; }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">RETINA<span>AI</span></div>
-    <div class="status">● AI SCREENING PLATFORM</div>
-</header>
+<!-- NAVIGATION -->
 
-<section class="hero">
+<nav class="navbar">
+    <a href="#" class="brand">
+        <div class="brand-icon">◉</div>
+        <div class="brand-name">RETINA<span>AI</span></div>
+    </a>
 
-    <div class="tag">EXPLAINABLE ARTIFICIAL INTELLIGENCE</div>
+    <div class="nav-links">
+        <a href="#home">Overview</a>
+        <a href="#screening">AI Screening</a>
+        <a href="#explanationSection">Explainability</a>
+        <a href="#how-it-works">How it works</a>
+    </div>
 
-    <h1>Diabetic Retinopathy Screening</h1>
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        AI PLATFORM
+    </div>
+</nav>
 
-    <p class="description">
-        An AI-assisted retinal image analysis platform designed
-        to support early diabetic retinopathy screening,
-        particularly in underserved and rural communities.
-    </p>
 
-</section>
+<!-- HERO -->
 
-<section class="main-container">
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">EXPLAINABLE ARTIFICIAL INTELLIGENCE</div>
 
-    <!-- IMAGE UPLOAD -->
+        <h1>
+            Bringing intelligent retinal
+            <span>screening closer to everyone.</span>
+        </h1>
 
-    <div class="card">
-
-        <h2>Upload Retinal Image</h2>
-
-        <p>
-            Select a retinal fundus image in PNG or JPG format
-            to begin experimental AI screening.
+        <p class="hero-description">
+            RETINA AI is an AI-assisted diabetic retinopathy
+            screening research platform designed to explore
+            accessible retinal image analysis, with a focus
+            on underserved and rural communities.
         </p>
 
-        <div class="upload-area">
+        <div class="hero-tags">
+            <span class="hero-tag">AI-powered image analysis</span>
+            <span class="hero-tag">Five-grade DR classification</span>
+            <span class="hero-tag">Explainable AI with Grad-CAM</span>
+        </div>
+    </div>
+</section>
 
-            <div class="upload-icon">📷</div>
 
-            <h3>Select Fundus Image</h3>
+<main>
 
-            <p>Upload your retinal photograph below</p>
+<!-- SCREENING WORKSPACE -->
 
-            <input
-                type="file"
-                id="imageInput"
-                accept=".png,.jpg,.jpeg"
-            >
+<section id="screening">
+    <div class="section-heading">
+        <div class="section-kicker">SCREENING WORKSPACE</div>
+        <h2>Retinal Image Analysis</h2>
+        <p>
+            Upload a retinal fundus photograph to generate
+            an experimental AI screening result.
+        </p>
+    </div>
+
+    <div class="workspace">
+
+        <!-- UPLOAD PANEL -->
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div class="panel-icon">↥</div>
+                <h3>Upload Retinal Image</h3>
+            </div>
+
+            <p class="panel-description">
+                Select a clear retinal fundus image in PNG
+                or JPG format to begin the analysis.
+            </p>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-symbol">◎</div>
+                <h4>Upload your retinal image</h4>
+                <p>Drag and drop your image here</p>
+
+                <label for="imageInput" class="choose-button">
+                    Browse files
+                </label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                >
+
+                <p class="file-hint">
+                    Supported formats: PNG, JPG and JPEG
+                </p>
+            </div>
 
             <img
                 id="preview"
@@ -376,123 +807,189 @@
                 alt="Retinal image preview"
             >
 
+            <p id="fileName" class="file-name"></p>
+
+            <button
+                id="analyseButton"
+                class="primary-button"
+                onclick="analyseImage()"
+            >
+                Analyse Retinal Image →
+            </button>
+
+            <div class="upload-note">
+                <span>ⓘ</span>
+                <span>
+                    Use a retinal fundus photograph.
+                    Avoid blurry, dark or incomplete images.
+                </span>
+            </div>
         </div>
 
-        <button id="analyseButton" onclick="analyseImage()">
-            Analyse Retinal Image
-        </button>
+
+        <!-- RESULTS PANEL -->
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div class="panel-icon">✧</div>
+                <h3>Screening Results</h3>
+            </div>
+
+            <p class="panel-description">
+                Model-generated classification, confidence
+                and grade-wise probability distribution.
+            </p>
+
+            <div class="result-placeholder" id="results">
+                <div class="placeholder-icon">⌕</div>
+                <h3>Awaiting Image Analysis</h3>
+                <p>
+                    Upload a retinal image and start the
+                    analysis to view the screening results here.
+                </p>
+            </div>
+
+            <a
+                id="downloadReport"
+                class="download-button"
+                href="#"
+                download
+            >
+                ↓ &nbsp; Download PDF Screening Report
+            </a>
+        </div>
 
     </div>
+</section>
 
-    <!-- SCREENING RESULTS -->
 
-    <div class="card">
+<!-- EXPLAINABLE AI -->
 
-        <h2>Screening Results</h2>
+<section
+    class="explanation-section"
+    id="explanationSection"
+>
+    <div class="explanation-header">
+        <div class="section-kicker">MODEL INTERPRETABILITY</div>
+
+        <h2>Understanding the AI Prediction</h2>
 
         <p>
-            AI-generated screening results will appear here
-            after image analysis.
+            Grad-CAM provides a visual explanation of image
+            regions that influenced the model's prediction.
+            Compare the original image, activation heatmap
+            and combined visualization below.
         </p>
-
-        <div class="result-placeholder" id="results">
-
-            <div>🔬</div>
-
-            <h3>Awaiting Image Analysis</h3>
-
-            <p>Upload a retinal image to view results.</p>
-
-        </div>
-
-        <!-- PDF DOWNLOAD BUTTON -->
-
-        <a
-            id="downloadReport"
-            class="download-button"
-            href="#"
-            download
-        >
-            Download PDF Screening Report
-        </a>
-
     </div>
 
-</section>
+    <div class="gradcam-grid">
 
-
-<!-- EXPLAINABLE AI / GRAD-CAM -->
-
-<section class="explanation-section" id="explanationSection">
-
-    <div class="explanation-card">
-
-        <h2>Explainable AI – Grad-CAM Visualization</h2>
-
-        <p class="explanation-description">
-            The following visualizations show the original retinal
-            image, the model's Grad-CAM activation heatmap and
-            the heatmap overlaid on the original image.
-        </p>
-
-        <div class="gradcam-grid">
-
-            <div class="gradcam-item">
-
-                <h3>Original Retinal Image</h3>
-
-                <img id="gradcamOriginal" alt="Original retinal image">
-
-                <p>Uploaded retinal fundus photograph.</p>
-
-            </div>
-
-            <div class="gradcam-item">
-
-                <h3>Grad-CAM Heatmap</h3>
-
-                <img id="gradcamHeatmap" alt="Grad-CAM heatmap">
-
-                <p>
-                    Warmer colours indicate stronger relative
-                    activation for the predicted class.
-                </p>
-
-            </div>
-
-            <div class="gradcam-item">
-
-                <h3>Grad-CAM Overlay</h3>
-
-                <img id="gradcamOverlay" alt="Grad-CAM overlay">
-
-                <p>
-                    Heatmap combined with the original retinal image.
-                </p>
-
-            </div>
-
+        <div class="gradcam-item">
+            <h3>01 &nbsp; Original Retinal Image</h3>
+            <img id="gradcamOriginal" alt="Original retinal image">
+            <p>
+                The uploaded retinal fundus photograph
+                used by the AI model.
+            </p>
         </div>
 
-        <div class="explanation-note">
-            <strong>Interpretation:</strong>
-            Grad-CAM highlights image regions that influenced
-            the model's prediction. These regions are not
-            independently confirmed diabetic lesions or a
-            clinical diagnosis.
+        <div class="gradcam-item">
+            <h3>02 &nbsp; Grad-CAM Heatmap</h3>
+            <img id="gradcamHeatmap" alt="Grad-CAM heatmap">
+            <p>
+                Warmer colours represent stronger relative
+                activation for the predicted class.
+            </p>
+        </div>
+
+        <div class="gradcam-item">
+            <h3>03 &nbsp; Grad-CAM Overlay</h3>
+            <img id="gradcamOverlay" alt="Grad-CAM overlay">
+            <p>
+                The activation heatmap combined with
+                the original retinal image.
+            </p>
         </div>
 
     </div>
 
+    <div class="explanation-note">
+        <strong>Important interpretation note:</strong>
+        Grad-CAM highlights image regions that influenced
+        the model's prediction. These highlighted areas
+        are not independently confirmed diabetic lesions
+        and should not be interpreted as a clinical diagnosis.
+    </div>
 </section>
 
+
+<!-- HOW IT WORKS -->
+
+<section class="info-section" id="how-it-works">
+    <div class="section-heading">
+        <div class="section-kicker">PLATFORM OVERVIEW</div>
+        <h2>How RETINA AI Works</h2>
+        <p>
+            An experimental workflow combining image
+            classification with visual model interpretation.
+        </p>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <div class="info-number">01</div>
+            <h3>Retinal Image Input</h3>
+            <p>
+                A retinal fundus photograph is uploaded
+                through the screening interface for analysis.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-number">02</div>
+            <h3>AI Classification</h3>
+            <p>
+                The trained deep learning model predicts
+                one of five diabetic retinopathy severity grades.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-number">03</div>
+            <h3>Visual Explanation</h3>
+            <p>
+                Grad-CAM visualizations help explore
+                which image regions influenced the prediction.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
 
 <footer>
-    RETINA AI | Explainable AI for Diabetic Retinopathy Screening in Rural India
+    <div class="footer-brand">RETINA<span>AI</span></div>
 
-    <br><br>
+    <p>
+        Explainable AI for Diabetic Retinopathy Screening
+        in Rural India.
+    </p>
 
-    Research prototype – Not intended to replace professional medical diagnosis.
+    <div class="footer-line"></div>
+
+    <p>
+        Research prototype only. RETINA AI is not a
+        medical device and is not intended to replace
+        professional medical examination, diagnosis
+        or treatment.
+    </p>
+
+    <p>© 2026 RETINA AI | Research Project</p>
 </footer>
 
 
@@ -503,7 +1000,6 @@ const preview = document.getElementById("preview");
 const results = document.getElementById("results");
 const analyseButton = document.getElementById("analyseButton");
 const downloadReport = document.getElementById("downloadReport");
-
 const explanationSection =
     document.getElementById("explanationSection");
 
@@ -516,30 +1012,87 @@ const gradcamHeatmap =
 const gradcamOverlay =
     document.getElementById("gradcamOverlay");
 
+const uploadArea = document.getElementById("uploadArea");
+const fileName = document.getElementById("fileName");
 
-// IMAGE PREVIEW
 
-imageInput.addEventListener("change", function () {
+// FILE VALIDATION
 
-    const file = this.files[0];
+function handleSelectedFile(file) {
+
+    if (!file) return;
+
+    const validTypes = ["image/png", "image/jpeg"];
+
+    if (!validTypes.includes(file.type)) {
+        alert("Please select a PNG or JPG image.");
+        imageInput.value = "";
+        return;
+    }
+
+    if (file.size > 15 * 1024 * 1024) {
+        alert("Please select an image smaller than 15 MB.");
+        imageInput.value = "";
+        return;
+    }
 
     explanationSection.style.display = "none";
 
     downloadReport.style.display = "none";
     downloadReport.removeAttribute("href");
 
-    if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
 
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = "block";
+    fileName.textContent = "Selected file: " + file.name;
 
-        results.innerHTML = `
-            <div>🔬</div>
-            <h3>Ready for Analysis</h3>
-            <p>Click Analyse Retinal Image to continue.</p>
-        `;
+    results.innerHTML = `
+        <div class="placeholder-icon">✓</div>
+        <h3>Image Ready for Analysis</h3>
+        <p>
+            Your retinal image has been selected.
+            Click Analyse Retinal Image to continue.
+        </p>
+    `;
+}
+
+
+// IMAGE SELECTION
+
+imageInput.addEventListener("change", function () {
+    handleSelectedFile(this.files[0]);
+});
+
+
+// DRAG AND DROP
+
+uploadArea.addEventListener("dragover", function(event) {
+    event.preventDefault();
+    uploadArea.classList.add("dragover");
+});
+
+uploadArea.addEventListener("dragleave", function() {
+    uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", function(event) {
+    event.preventDefault();
+    uploadArea.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (!file) return;
+
+    try {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        imageInput.files = transfer.files;
+    } catch (error) {
+        alert("Please use Browse files to select your image.");
+        return;
     }
 
+    handleSelectedFile(file);
 });
 
 
@@ -555,11 +1108,9 @@ async function analyseImage() {
     }
 
     const formData = new FormData();
-
     formData.append("file", file);
 
     analyseButton.disabled = true;
-
     analyseButton.textContent = "Analysing Image...";
 
     explanationSection.style.display = "none";
@@ -568,9 +1119,12 @@ async function analyseImage() {
     downloadReport.removeAttribute("href");
 
     results.innerHTML = `
-        <div>⏳</div>
+        <div class="placeholder-icon">◌</div>
         <h3>AI Analysis in Progress</h3>
-        <p>Please wait while RETINA AI analyses the image.</p>
+        <p>
+            RETINA AI is processing the retinal image.
+            Please wait...
+        </p>
     `;
 
     try {
@@ -586,75 +1140,115 @@ async function analyseImage() {
             throw new Error(data.error || "Analysis failed.");
         }
 
-        const classification = data.grade >= 2
+        if (
+            data.grade === undefined ||
+            data.grade_label === undefined ||
+            data.confidence === undefined ||
+            !Array.isArray(data.probabilities)
+        ) {
+            throw new Error("The server returned an incomplete prediction result.");
+        }
+
+        const classification = Number(data.grade) >= 2
             ? "Referable DR – Referral recommended"
             : "Non-referable DR – Screening result";
 
-        // DISPLAY PREDICTION RESULTS
+        // SCREENING RESULT
 
         results.innerHTML = `
 
-            <div style="font-size:38px;">✅</div>
+            <div class="result-content">
 
-            <h3>Analysis Complete</h3>
+                <div class="result-label">
+                    AI SCREENING COMPLETE
+                </div>
 
-            <h2 style="color:#078c83; margin:20px 0;">
-                ${data.grade_label}
-            </h2>
+                <div class="grade-name">
+                    ${data.grade_label}
+                </div>
 
-            <p>Predicted DR Grade: ${data.grade}</p>
+                <div class="result-metrics">
 
-            <h2 style="color:#078c83; margin:20px 0;">
-                ${data.confidence}%
-            </h2>
-
-            <p>Model Confidence</p>
-
-            <br>
-
-            <p><strong>Screening Category:</strong></p>
-
-            <p>${classification}</p>
-
-            <div class="probabilities">
-
-                <p><strong>Class Probabilities</strong></p>
-
-                ${data.probabilities.map((probability, index) => `
-
-                    <div class="probability-row">
-
-                        <p>
-                            Grade ${index}:
-                            ${(probability * 100).toFixed(2)}%
-                        </p>
-
-                        <div class="probability-bar">
-
-                            <div
-                                class="probability-fill"
-                                style="width:${probability * 100}%"
-                            ></div>
-
-                        </div>
-
+                    <div class="metric">
+                        <strong>${data.grade}</strong>
+                        <span>Predicted DR Grade</span>
                     </div>
 
-                `).join("")}
+                    <div class="metric">
+                        <strong>${data.confidence}%</strong>
+                        <span>Model Confidence</span>
+                    </div>
+
+                </div>
+
+                <div class="classification">
+                    ${classification}
+                </div>
+
+                <div class="probabilities">
+
+                    <h4>Class Probability Distribution</h4>
+
+                    ${data.probabilities.map((probability, index) => {
+
+                        const percentage = Math.max(
+                            0,
+                            Math.min(100, Number(probability) * 100)
+                        );
+
+                        const gradeNames = [
+                            "No DR",
+                            "Mild DR",
+                            "Moderate DR",
+                            "Severe DR",
+                            "Proliferative DR"
+                        ];
+
+                        return `
+
+                            <div class="probability-row">
+
+                                <div class="probability-label">
+                                    <span>
+                                        Grade ${index} – ${gradeNames[index] || ""}
+                                    </span>
+
+                                    <strong>
+                                        ${percentage.toFixed(2)}%
+                                    </strong>
+                                </div>
+
+                                <div class="probability-bar">
+                                    <div
+                                        class="probability-fill"
+                                        style="width:${percentage}%"
+                                    ></div>
+                                </div>
+
+                            </div>
+
+                        `;
+
+                    }).join("")}
+
+                </div>
+
+                <p style="
+                    margin-top:18px;
+                    color:#8291a0;
+                    font-size:10px;
+                    line-height:1.7;
+                ">
+                    Experimental AI screening result.
+                    Not a clinical diagnosis.
+                </p>
 
             </div>
-
-            <br>
-
-            <p>
-                Experimental AI screening result.
-                Not a clinical diagnosis.
-            </p>
 
         `;
 
 
-        // DISPLAY PDF REPORT DOWNLOAD LINK
+        // PDF DOWNLOAD
 
         if (data.report_url) {
 
@@ -665,14 +1259,12 @@ async function analyseImage() {
 
             downloadReport.style.display = "none";
 
-            console.warn(
-                "The backend did not return a report_url."
-            );
+            console.warn("No report_url was returned by the backend.");
 
         }
 
 
-        // DISPLAY GRAD-CAM IMAGES
+        // GRAD-CAM VISUALIZATIONS
 
         if (
             data.gradcam_original &&
@@ -683,16 +1275,19 @@ async function analyseImage() {
             const timestamp = Date.now();
 
             gradcamOriginal.src =
-                "/gradcam/" + encodeURIComponent(data.gradcam_original)
-                + "?t=" + timestamp;
+                "/gradcam/" +
+                encodeURIComponent(data.gradcam_original) +
+                "?t=" + timestamp;
 
             gradcamHeatmap.src =
-                "/gradcam/" + encodeURIComponent(data.gradcam_heatmap)
-                + "?t=" + timestamp;
+                "/gradcam/" +
+                encodeURIComponent(data.gradcam_heatmap) +
+                "?t=" + timestamp;
 
             gradcamOverlay.src =
-                "/gradcam/" + encodeURIComponent(data.gradcam_overlay)
-                + "?t=" + timestamp;
+                "/gradcam/" +
+                encodeURIComponent(data.gradcam_overlay) +
+                "?t=" + timestamp;
 
             explanationSection.style.display = "block";
 
@@ -703,12 +1298,12 @@ async function analyseImage() {
                     block: "start"
                 });
 
-            }, 200);
+            }, 250);
 
         } else {
 
             throw new Error(
-                "Prediction completed, but Grad-CAM filenames were not returned by the backend."
+                "Prediction completed, but Grad-CAM filenames were not returned."
             );
 
         }
@@ -716,7 +1311,7 @@ async function analyseImage() {
     } catch (error) {
 
         results.innerHTML = `
-            <div style="font-size:38px;">⚠️</div>
+            <div class="placeholder-icon">!</div>
             <h3>Analysis Error</h3>
             <p>${error.message}</p>
         `;
@@ -726,8 +1321,7 @@ async function analyseImage() {
     } finally {
 
         analyseButton.disabled = false;
-
-        analyseButton.textContent = "Analyse Retinal Image";
+        analyseButton.textContent = "Analyse Retinal Image →";
 
     }
 

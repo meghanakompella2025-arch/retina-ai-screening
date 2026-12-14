@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETINA AI | DR Screening</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8fb;
+            color: #172b4d;
+        }
+
+        header {
+            background: #102b46;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #42d6c2;
+        }
+
+        .status {
+            font-size: 13px;
+            color: #42d6c2;
+        }
+
+        .hero {
+            padding: 65px 7% 35px;
+        }
+
+        .tag {
+            color: #078c83;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin: 15px 0;
+            color: #102b46;
+        }
+
+        .description {
+            color: #66788a;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .main-container {
+            padding: 15px 7% 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(20, 50, 80, 0.06);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .upload-area {
+            border: 2px dashed #a9c9d1;
+            border-radius: 12px;
+            padding: 45px 15px;
+            text-align: center;
+            margin-top: 25px;
+            background: #f8fcfd;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        input[type="file"] {
+            margin-top: 20px;
+            max-width: 100%;
+        }
+
+        button {
+            background: #078c83;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #066f69;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .preview {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            margin-top: 20px;
+            display: none;
+            border-radius: 10px;
+        }
+
+        .result-placeholder {
+            background: #f4f8fb;
+            border-radius: 12px;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .result-placeholder div {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .result-placeholder h2 {
+            color: #078c83;
+            margin: 15px 0;
+        }
+
+        .result-placeholder p {
+            margin: 8px 0;
+        }
+
+        .probabilities {
+            margin-top: 25px;
+        }
+
+        .probability-row {
+            margin: 14px 0;
+            text-align: left;
+        }
+
+        .probability-bar {
+            width: 100%;
+            height: 9px;
+            background: #e5edf2;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .probability-fill {
+            height: 100%;
+            background: #078c83;
+            border-radius: 10px;
+        }
+
+        /* PDF DOWNLOAD BUTTON */
+
+        .download-button {
+            display: none;
+            background: #102b46;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .download-button:hover {
+            background: #1b456b;
+        }
+
+        /* GRAD-CAM SECTION */
+
+        .explanation-section {
+            display: none;
+            padding: 0 7% 60px;
+        }
+
+        .explanation-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(20, 50, 80, 0.06);
+        }
+
+        .explanation-card h2 {
+            margin-bottom: 12px;
+            color: #102b46;
+        }
+
+        .explanation-description {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .gradcam-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gradcam-item {
+            background: #f4f8fb;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .gradcam-item h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .gradcam-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            background: #eaf0f4;
+            border-radius: 8px;
+        }
+
+        .gradcam-item p {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .explanation-note {
+            margin-top: 22px;
+            padding: 15px;
+            background: #f0f8f7;
+            border-left: 4px solid #078c83;
+            border-radius: 6px;
+            color: #526879;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #102b46;
+            color: #bdcbd8;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .gradcam-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gradcam-item img {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .hero {
+                padding: 40px 5% 25px;
+            }
+
+            .main-container,
+            .explanation-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RETINA<span>AI</span></div>
+    <div class="status">● AI SCREENING PLATFORM</div>
+</header>
+
+<section class="hero">
+
+    <div class="tag">EXPLAINABLE ARTIFICIAL INTELLIGENCE</div>
+
+    <h1>Diabetic Retinopathy Screening</h1>
+
+    <p class="description">
+        An AI-assisted retinal image analysis platform designed
+        to support early diabetic retinopathy screening,
+        particularly in underserved and rural communities.
+    </p>
+
+</section>
+
+<section class="main-container">
+
+    <!-- IMAGE UPLOAD -->
+
+    <div class="card">
+
+        <h2>Upload Retinal Image</h2>
+
+        <p>
+            Select a retinal fundus image in PNG or JPG format
+            to begin experimental AI screening.
+        </p>
+
+        <div class="upload-area">
+
+            <div class="upload-icon">📷</div>
+
+            <h3>Select Fundus Image</h3>
+
+            <p>Upload your retinal photograph below</p>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept=".png,.jpg,.jpeg"
+            >
+
+            <img
+                id="preview"
+                class="preview"
+                alt="Retinal image preview"
+            >
+
+        </div>
+
+        <button id="analyseButton" onclick="analyseImage()">
+            Analyse Retinal Image
+        </button>
+
+    </div>
+
+    <!-- SCREENING RESULTS -->
+
+    <div class="card">
+
+        <h2>Screening Results</h2>
+
+        <p>
+            AI-generated screening results will appear here
+            after image analysis.
+        </p>
+
+        <div class="result-placeholder" id="results">
+
+            <div>🔬</div>
+
+            <h3>Awaiting Image Analysis</h3>
+
+            <p>Upload a retinal image to view results.</p>
+
+        </div>
+
+        <!-- PDF DOWNLOAD BUTTON -->
+
+        <a
+            id="downloadReport"
+            class="download-button"
+            href="#"
+            download
+        >
+            Download PDF Screening Report
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- EXPLAINABLE AI / GRAD-CAM -->
+
+<section class="explanation-section" id="explanationSection">
+
+    <div class="explanation-card">
+
+        <h2>Explainable AI – Grad-CAM Visualization</h2>
+
+        <p class="explanation-description">
+            The following visualizations show the original retinal
+            image, the model's Grad-CAM activation heatmap and
+            the heatmap overlaid on the original image.
+        </p>
+
+        <div class="gradcam-grid">
+
+            <div class="gradcam-item">
+
+                <h3>Original Retinal Image</h3>
+
+                <img id="gradcamOriginal" alt="Original retinal image">
+
+                <p>Uploaded retinal fundus photograph.</p>
+
+            </div>
+
+            <div class="gradcam-item">
+
+                <h3>Grad-CAM Heatmap</h3>
+
+                <img id="gradcamHeatmap" alt="Grad-CAM heatmap">
+
+                <p>
+                    Warmer colours indicate stronger relative
+                    activation for the predicted class.
+                </p>
+
+            </div>
+
+            <div class="gradcam-item">
+
+                <h3>Grad-CAM Overlay</h3>
+
+                <img id="gradcamOverlay" alt="Grad-CAM overlay">
+
+                <p>
+                    Heatmap combined with the original retinal image.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="explanation-note">
+            <strong>Interpretation:</strong>
+            Grad-CAM highlights image regions that influenced
+            the model's prediction. These regions are not
+            independently confirmed diabetic lesions or a
+            clinical diagnosis.
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    RETINA AI | Explainable AI for Diabetic Retinopathy Screening in Rural India
+
+    <br><br>
+
+    Research prototype – Not intended to replace professional medical diagnosis.
+</footer>
+
+
+<script>
+
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const results = document.getElementById("results");
+const analyseButton = document.getElementById("analyseButton");
+const downloadReport = document.getElementById("downloadReport");
+
+const explanationSection =
+    document.getElementById("explanationSection");
+
+const gradcamOriginal =
+    document.getElementById("gradcamOriginal");
+
+const gradcamHeatmap =
+    document.getElementById("gradcamHeatmap");
+
+const gradcamOverlay =
+    document.getElementById("gradcamOverlay");
+
+
+// IMAGE PREVIEW
+
+imageInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    explanationSection.style.display = "none";
+
+    downloadReport.style.display = "none";
+    downloadReport.removeAttribute("href");
+
+    if (file) {
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+
+        results.innerHTML = `
+            <div>🔬</div>
+            <h3>Ready for Analysis</h3>
+            <p>Click Analyse Retinal Image to continue.</p>
+        `;
+    }
+
+});
+
+
+// AI IMAGE ANALYSIS
+
+async function analyseImage() {
+
+    const file = imageInput.files[0];
+
+    if (!file) {
+        alert("Please upload a retinal image first.");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    analyseButton.disabled = true;
+
+    analyseButton.textContent = "Analysing Image...";
+
+    explanationSection.style.display = "none";
+
+    downloadReport.style.display = "none";
+    downloadReport.removeAttribute("href");
+
+    results.innerHTML = `
+        <div>⏳</div>
+        <h3>AI Analysis in Progress</h3>
+        <p>Please wait while RETINA AI analyses the image.</p>
+    `;
+
+    try {
+
+        const response = await fetch("/predict", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Analysis failed.");
+        }
+
+        const classification = data.grade >= 2
+            ? "Referable DR – Referral recommended"
+            : "Non-referable DR – Screening result";
+
+        // DISPLAY PREDICTION RESULTS
+
+        results.innerHTML = `
+
+            <div style="font-size:38px;">✅</div>
+
+            <h3>Analysis Complete</h3>
+
+            <h2 style="color:#078c83; margin:20px 0;">
+                ${data.grade_label}
+            </h2>
+
+            <p>Predicted DR Grade: ${data.grade}</p>
+
+            <h2 style="color:#078c83; margin:20px 0;">
+                ${data.confidence}%
+            </h2>
+
+            <p>Model Confidence</p>
+
+            <br>
+
+            <p><strong>Screening Category:</strong></p>
+
+            <p>${classification}</p>
+
+            <div class="probabilities">
+
+                <p><strong>Class Probabilities</strong></p>
+
+                ${data.probabilities.map((probability, index) => `
+
+                    <div class="probability-row">
+
+                        <p>
+                            Grade ${index}:
+                            ${(probability * 100).toFixed(2)}%
+                        </p>
+
+                        <div class="probability-bar">
+
+                            <div
+                                class="probability-fill"
+                                style="width:${probability * 100}%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+            <br>
+
+            <p>
+                Experimental AI screening result.
+                Not a clinical diagnosis.
+            </p>
+
+        `;
+
+
+        // DISPLAY PDF REPORT DOWNLOAD LINK
+
+        if (data.report_url) {
+
+            downloadReport.href = data.report_url;
+            downloadReport.style.display = "block";
+
+        } else {
+
+            downloadReport.style.display = "none";
+
+            console.warn(
+                "The backend did not return a report_url."
+            );
+
+        }
+
+
+        // DISPLAY GRAD-CAM IMAGES
+
+        if (
+            data.gradcam_original &&
+            data.gradcam_heatmap &&
+            data.gradcam_overlay
+        ) {
+
+            const timestamp = Date.now();
+
+            gradcamOriginal.src =
+                "/gradcam/" + encodeURIComponent(data.gradcam_original)
+                + "?t=" + timestamp;
+
+            gradcamHeatmap.src =
+                "/gradcam/" + encodeURIComponent(data.gradcam_heatmap)
+                + "?t=" + timestamp;
+
+            gradcamOverlay.src =
+                "/gradcam/" + encodeURIComponent(data.gradcam_overlay)
+                + "?t=" + timestamp;
+
+            explanationSection.style.display = "block";
+
+            setTimeout(() => {
+
+                explanationSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }, 200);
+
+        } else {
+
+            throw new Error(
+                "Prediction completed, but Grad-CAM filenames were not returned by the backend."
+            );
+
+        }
+
+    } catch (error) {
+
+        results.innerHTML = `
+            <div style="font-size:38px;">⚠️</div>
+            <h3>Analysis Error</h3>
+            <p>${error.message}</p>
+        `;
+
+        explanationSection.style.display = "none";
+
+    } finally {
+
+        analyseButton.disabled = false;
+
+        analyseButton.textContent = "Analyse Retinal Image";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+
+tensorflow==2.22.0
+Flask
+numpy
+Pillow
+opencv-python-headless
+matplotlib
+reportlab
+gunicorn

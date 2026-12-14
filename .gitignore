@@ -1,0 +1,21 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dataset and temporary files
+dataset/
+datasets/
+uploads/
+outputs/
+reports/
+
+# Editor and system files
+.vscode/
+.DS_Store
+*.log
+
+# Environment secrets
+.env
